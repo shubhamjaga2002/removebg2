@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrecisionCut — Fast AI Background Remover</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="#" class="brand">
+                <span class="brand-icon"><i class="fa-solid fa-scissors"></i></span>
+                <span class="brand-name">PrecisionCut</span>
+                <span class="brand-tag">Fast AI</span>
+            </a>
+
+            <div class="topbar-actions">
+                <button type="button" id="themeToggleBtn" class="btn-icon" title="Toggle Theme" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container workspace">
+
+        <!-- Hero Heading -->
+        <section class="hero">
+            <h1>Instant AI Background Removal <span class="highlight">Auto &amp; Fast</span></h1>
+            <p>Upload any photo—tilted, sideways, or angled—and get a fast, clean cutout automatically.</p>
+        </section>
+
+        <!-- Upload Zone -->
+        <section id="uploadSection" class="upload-card">
+            <div id="dropZone" class="drop-area">
+                <input type="file" id="fileInput" accept="image/png, image/jpeg, image/webp" hidden>
+                <div class="drop-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <h2>Drag &amp; Drop Photo Here</h2>
+                <p>Supports JPG, PNG, WEBP • Auto angle &amp; edge cleanup</p>
+                <button type="button" id="uploadBtn" class="btn btn-primary">
+                    <i class="fa-solid fa-image"></i> Select Photo
+                </button>
+            </div>
+
+            <!-- Sample Photos -->
+            <div class="samples">
+                <span class="samples-label">Quick Test Samples:</span>
+                <div class="samples-grid">
+                    <button type="button" class="sample-item" data-full="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=85" title="Portrait Sample">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&q=75" alt="Portrait">
+                    </button>
+                    <button type="button" class="sample-item" data-full="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900&q=85" title="Angled Body Sample">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=160&q=75" alt="Angled Body">
+                    </button>
+                    <button type="button" class="sample-item" data-full="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=85" title="Side Tilt Sample">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&q=75" alt="Side Tilt">
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processing Indicator -->
+        <section id="loadingSection" class="loading-card hidden">
+            <div class="loader-ring"></div>
+            <h3 id="loadingTitle">Removing Background Fast...</h3>
+            <p id="loadingSubtext">Auto-detecting subject &amp; cleaning edges</p>
+        </section>
+
+        <!-- Result & Cutout Studio -->
+        <section id="studioSection" class="studio-card hidden">
+            <div class="studio-toolbar">
+                <button type="button" id="changePhotoBtn" class="btn btn-outline btn-sm">
+                    <i class="fa-solid fa-arrow-left"></i> New Photo
+                </button>
+
+                <div class="view-switch">
+                    <button type="button" id="viewCutoutBtn" class="switch-btn active">Removed BG</button>
+                    <button type="button" id="viewOriginalBtn" class="switch-btn">Original</button>
+                </div>
+
+                <span id="imageMetaBadge" class="meta-badge">0 × 0 px</span>
+            </div>
+
+            <div class="studio-layout">
+                <!-- Preview Canvas Stage -->
+                <div id="previewStage" class="preview-stage checkerboard">
+                    <canvas id="outputCanvas"></canvas>
+                    <img id="originalPreviewImg" src="" alt="Original Photo" class="hidden">
+                </div>
+
+                <!-- Right Controls: Auto Status, Backdrop & Download -->
+                <aside class="controls-box">
+
+                    <div class="panel-block">
+                        <div class="auto-status">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Angle &amp; Edge Cleanup: <strong>Automatic</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Background Backdrop -->
+                    <div class="panel-block">
+                        <div class="panel-head">
+                            <h4><i class="fa-solid fa-fill-drip"></i> Backdrop</h4>
+                        </div>
+                        <div class="color-row">
+                            <button type="button" class="color-dot active transparent-dot" data-bg="transparent" title="Transparent"></button>
+                            <button type="button" class="color-dot" data-bg="#ffffff" style="background:#ffffff;" title="White"></button>
+                            <button type="button" class="color-dot" data-bg="#0f172a" style="background:#0f172a;" title="Dark"></button>
+                            <button type="button" class="color-dot" data-bg="#2563eb" style="background:#2563eb;" title="Blue"></button>
+                            <button type="button" class="color-dot" data-bg="#dc2626" style="background:#dc2626;" title="Red"></button>
+                            <label class="custom-color" title="Custom Color">
+                                <i class="fa-solid fa-eye-dropper"></i>
+                                <input type="color" id="bgColorPicker" value="#16a34a">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Download Formats -->
+                    <div class="panel-block">
+                        <div class="panel-head">
+                            <h4><i class="fa-solid fa-download"></i> Download Cutout</h4>
+                        </div>
+                        <button type="button" id="downloadPngBtn" class="btn btn-primary btn-block">
+                            <i class="fa-solid fa-download"></i> Download PNG
+                        </button>
+                        <div class="dual-export">
+                            <button type="button" id="downloadJpgBtn" class="btn btn-outline">Download JPG</button>
+                            <button type="button" id="downloadJpegBtn" class="btn btn-outline">Download JPEG</button>
+                        </div>
+                    </div>
+
+                </aside>
+            </div>
+        </section>
+
+        <!-- Error Toast -->
+        <div id="errorBanner" class="error-toast hidden">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="errorText"></span>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>PrecisionCut — Fast Automatic AI Background Removal.</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
